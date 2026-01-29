@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to Instagram Clone{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="text-center">
+            <h1 class="mb-4">Welcome to Instagram Clone</h1>
+            <p class="lead">Share your moments with the world</p>
+            
+            <div class="mt-5">
+                <h3>Get Started</h3>
+                <div class="d-grid gap-2 mt-3">
+                    <a href="{% url 'users:register' %}" class="btn btn-primary btn-lg">Sign Up</a>
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

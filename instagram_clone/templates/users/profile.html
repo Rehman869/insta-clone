@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ profile_user.username }}'s Profile{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <!-- Profile Header -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-3 text-center">
+                        <img src="{{ profile.profile_picture.url }}" alt="Profile" class="rounded-circle" width="150" height="150">
+                    </div>
+                    <div class="col-md-9">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="mb-0 me-3">{{ profile_user.username }}</h3>
+                            {% if profile_user != user %}
+                                {% if is_following %}
+                                    <a href="{% url 'posts:unfollow_user' profile_user.username %}" class="btn btn-outline-secondary">Unfollow</a>
+                                {% else %}
+                                    <a href="{% url 'posts:follow_user' profile_user.username %}" class="btn btn-primary">Follow</a>
+                                {% endif %}
+                            {% else %}
+                                <a href="{% url 'users:edit_profile' %}" class="btn btn-outline-primary">Edit Profile</a>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="row text-center mb-3">
+                            <div class="col-4">
+                                <strong>{{ profile.posts_count }}</strong><br>
+                                <span class="text-muted">Posts</span>
+                            </div>
+                            <div class="col-4">
+                                <strong>{{ profile.followers_count }}</strong><br>
+                                <span class="text-muted">Followers</span>
+                            </div>
+                            <div class="col-4">
+                                <strong>{{ profile.following_count }}</strong><br>
+                                <span class="text-muted">Following</span>
+                            </div>
+                        </div>
+                        
+                        {% if profile.bio %}
+                            <p class="mb-1">{{ profile.bio }}</p>
+                        {% endif %}
+                        
+                        {% if profile.website %}
+                            <a href="{{ profile.website }}" target="_blank" class="text-primary">{{ profile.website }}</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Posts Grid -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Posts</h5>
+            </div>
+            <div class="card-body">
+                {% if posts %}
+                    <div class="row">
+                        {% for post in posts %}
+                            <div class="col-md-4 mb-3">
+                                <a href="{% url 'posts:post_detail' post.id %}" class="text-decoration-none">
+                                    <div class="position-relative">
+                                        <img src="{{ post.image.url }}" alt="Post" class="w-100" style="height: 300px; object-fit: cover;">
+                                        <div class="position-absolute top-50 start-50 translate-middle text-white d-none">
+                                            <div class="text-center">
+                                                <i class="fas fa-heart"></i> {{ post.total_likes }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-camera fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No posts yet</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
